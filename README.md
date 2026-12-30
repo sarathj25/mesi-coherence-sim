@@ -22,7 +22,7 @@ What the numbers say:
 
 - **Private data costs no coherence traffic.** Only the 32 cold misses touch the bus, and their penalty is mostly waiting for the bus while the other cores take their own cold misses.
 - **Read-shared data settles in S.** Each rare write invalidates the other copies, and the re-reads after it are what make up the 8% miss rate.
-- **Contended data ping-pongs.** Each write moves ownership, so 70% of fills come from another cache's M copy rather than from memory, and there are more invalidations than misses.
+- **Contended data ping-pongs.** Each write moves ownership, so 70% of fills come from another cache's M copy rather than from memory, and 8,000 requests cause 4,336 invalidations.
 - **Mixed traffic adds conflict misses.** Private words and the shared table map to the same sets of a direct-mapped cache, so they keep evicting each other; 1,250 of those evictions are dirty and need a writeback.
 
 ## The protocol
