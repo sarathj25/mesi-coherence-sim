@@ -1,0 +1,55 @@
+# Simulator build output (Questa / ModelSim)
+work/
+transcript
+*.wlf
+*.vstf
+*.ucdb
+modelsim.ini
+vsim.dbg
+*.dbg
+
+# Synopsys and Cadence formal / VCS output
+jgproject/
+vcst_rtdb/
+csrc/
+simv
+simv.daidir/
+ucli.key
+novas*
+verdiLog/
+*.fsdb
+*.vpd
+DVEfiles/
+
+# Verilator and Icarus
+obj_dir/
+*.vvp
+
+# Veloce build output
+veloce.med/
+veloce.map/
+veloce.wave/
+veloce.log/
+tbx.dir/
+tbxbindings.h
+edsenv
+*.so
+*.o
+
+# Large waveform dumps (keep screenshots in results/ instead)
+*.vcd
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+
+# Verilator build output
+build/

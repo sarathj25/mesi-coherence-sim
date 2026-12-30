@@ -1,0 +1,70 @@
+Building...
+
+------------------------------------------------------------------
+MESI, 4 cores, 8-line caches, workload: private, 2000 requests per core
+  requests           : 8000
+  hit rate           : 99.6%
+  miss rate          : 0.4%
+  avg miss penalty   : 37.7 cycles (hit = 1 cycle)
+  bus BusRd/BusRdX/BusUpgr : 18 / 14 / 0
+  fills from memory / from an M cache : 32 / 0
+  invalidations      : 0
+  dirty writebacks   : 0
+  total cycles       : 6365
+  read mismatches    : 0
+  SWMR violations    : 0
+  stale-memory checks failed : 0
+RESULT: PASS
+
+------------------------------------------------------------------
+MESI, 4 cores, 8-line caches, workload: shared_read, 2000 requests per core
+  requests           : 8000
+  hit rate           : 92.0%
+  miss rate          : 8.0%
+  avg miss penalty   : 13.9 cycles (hit = 1 cycle)
+  bus BusRd/BusRdX/BusUpgr : 476 / 10 / 150
+  fills from memory / from an M cache : 326 / 160
+  invalidations      : 458
+  dirty writebacks   : 0
+  total cycles       : 8227
+  read mismatches    : 0
+  SWMR violations    : 0
+  stale-memory checks failed : 0
+RESULT: PASS
+
+------------------------------------------------------------------
+MESI, 4 cores, 8-line caches, workload: contended, 2000 requests per core
+  requests           : 8000
+  hit rate           : 37.8%
+  miss rate          : 62.2%
+  avg miss penalty   : 23.8 cycles (hit = 1 cycle)
+  bus BusRd/BusRdX/BusUpgr : 1921 / 2419 / 636
+  fills from memory / from an M cache : 1289 / 3051
+  invalidations      : 4336
+  dirty writebacks   : 0
+  total cycles       : 34497
+  read mismatches    : 0
+  SWMR violations    : 0
+  stale-memory checks failed : 0
+RESULT: PASS
+
+------------------------------------------------------------------
+MESI, 4 cores, 8-line caches, workload: mixed, 2000 requests per core
+  requests           : 8000
+  hit rate           : 44.4%
+  miss rate          : 55.6%
+  avg miss penalty   : 40.0 cycles (hit = 1 cycle)
+  bus BusRd/BusRdX/BusUpgr : 2986 / 1255 / 206
+  fills from memory / from an M cache : 3639 / 602
+  invalidations      : 775
+  dirty writebacks   : 1250
+  total cycles       : 50711
+  read mismatches    : 0
+  SWMR violations    : 0
+  stale-memory checks failed : 0
+RESULT: PASS
+
+Injected bug: BusUpgr does not invalidate the other sharers (must FAIL)
+RESULT: FAIL (simulation stopped at the first error)
+  first error: SWMR violated at addr 8: 1 owners, 1 sharers
+
